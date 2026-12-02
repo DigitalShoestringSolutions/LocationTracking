@@ -51,13 +51,14 @@ def create_defaults(sender, **kwargs):
                 "label": "Unrecognised barcodes become individual products",
             },
         )
-        IdentifierPattern.objects.get_or_create(
-            identifier_type=barcode_identifier_type,
-            id_type=location_idtype,
-            defaults={
-                "pattern": "LOC:(?P<name>.*)",
-                "defaults": {"description": ""},
-                "priority": 10,
-                "label": "Location Barcodes",
-            },
-        )
+    
+    IdentifierPattern.objects.get_or_create(
+        identifier_type=barcode_identifier_type,
+        id_type=location_idtype,
+        defaults={
+            "pattern": "LOC:(?P<name>.*)",
+            "defaults": {"description": ""},
+            "priority": 10,
+            "label": "Location Barcodes",
+        },
+    )
