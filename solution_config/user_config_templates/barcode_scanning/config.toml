@@ -3,3 +3,5 @@ module_enabled = true
 {% else %}
 module_enabled = false
 {% endif %}
+
+module_config_file = "./module_config/{{module_config_file_out | default('module_config.toml',true)}}"

@@ -1,3 +1,5 @@
+
+
 [variable.barcode]
     name="barcode"
     type="single"
@@ -15,12 +17,12 @@
 
 [[output]]
     name = "scan event"   # only used in logging
-    topic = "transfer_operation/{{location_id}}"
+    topic = "transfer_operation/{{scanner_id}}"
     triggers = ["id"]
     trigger_policy="all"
     #payload.<key>="<variable>"
     payload.item="id"
-    payload.to_loc="location_id"
+    payload.to_loc="scanner_id"
     payload.timestamp="timestamp"
 
 

@@ -47,9 +47,9 @@ class IdentifierAdmin(admin.ModelAdmin):
     list_filter = ['type']
 
 @admin.register(models.IdentifierPattern)
-class IdentifierAdmin(admin.ModelAdmin):
-    list_display = ['pattern','identifier_type',"id_type",'label']
-    fields = ['auto_id','label','identifier_type','id_type','pattern','defaults']
+class IdentifierPatternAdmin(admin.ModelAdmin):
+    list_display = ['pattern','identifier_type',"id_type",'label','priority']
+    fields = ['auto_id','label','identifier_type','id_type','pattern','priority','defaults']
     readonly_fields = ('auto_id',)
     list_filter = ['identifier_type','id_type']
 

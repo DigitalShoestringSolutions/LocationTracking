@@ -1,0 +1,57 @@
+setup_mode = "indexed"
+
+[variable.location_barcode]
+    name = "location_barcode"
+    type = "retain"
+    # Matches barcodes starting with LOC: (e.g. "LOC:BAY-3") and captures "LOC:BAY-3"
+    pattern = '^\s*(LOC:.*(?<=[\S]))\s*$'
+
+[variable.barcode]
+    name = "barcode"
+    type = "single"
+    # Matches any non-location barcode
+    pattern = '\s*(.*(?<=[\S]))\s*'
+
+
+[processing]
+    directory = "plugins"
+
+[processing.process.get_location_id]
+    apply_to = "location_barcode"
+    module = "id_for_barcode"
+    output_as = ["location_id"]
+    extra_args = { endpoint = "identity-sds.docker.local", type = "barcode" }
+
+[processing.process.get_id]
+    apply_to = "barcode"
+    module = "id_for_barcode"
+    output_as = ["id"]
+    extra_args = { endpoint = "identity-sds.docker.local", type = "barcode" }
+
+
+[[output]]
+    name = "scan event"
+    topic = "transfer_operation/{{location_id}}"
+    triggers = ["id", "location_id"]
+    trigger_policy = "all"
+    payload.item = "id"
+    payload.to_loc = "location_id"
+    payload.timestamp = "timestamp"
+
+
+
+
+[service_layer.mqtt]
+    broker="mqtt.docker.local"
+    port=1883
+    base_topic_template = ""
+
+    #reconnection characteristics
+    # start: timeout = initial,
+    # if timeout < limit then
+    #   timeout = timeout*backoff
+    # else
+    #   timeout = limit
+    reconnect.initial = 5 # seconds
+    reconnect.backoff = 2 # multiplier
+    reconnect.limit = 60 # seconds

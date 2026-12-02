@@ -75,3 +75,4 @@ class IdentifierPattern(models.Model):
     label = models.CharField(max_length=50, help_text="label describing what this pattern is for")
     identifier_type = models.ForeignKey(IdentifierType, on_delete=models.CASCADE, related_name="patterns")
     id_type = models.ForeignKey(IdentityType, on_delete=models.CASCADE, related_name="patterns")
+    priority = models.IntegerField(help_text="higher number priority is tested against first", default=1)

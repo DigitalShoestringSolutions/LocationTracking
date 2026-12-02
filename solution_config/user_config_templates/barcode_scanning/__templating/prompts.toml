@@ -2,5 +2,23 @@
   type = "bool"
   prompt = "Enable barcode scanning module?"
 
+[Q.mode]
+  criteria = "enabled=true"
+  type = "select"
+  prompt = "Which barcode operating mode?"
+  opt.set = "Scanner Per Location"
+  opt.var = "Variable Location from barcode scan"
+
+
 [OUT.enabled_value]
   var = "enabled"
+
+
+
+[[OUT.module_config_file_out.map]]
+  criteria = "mode=set"
+  value = "module_config.toml"
+
+[[OUT.module_config_file_out.map]]
+  criteria = "mode=var"
+  value = "variable_location.toml"

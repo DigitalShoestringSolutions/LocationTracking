@@ -37,7 +37,7 @@ def identify(request,identifier_type,identifier=None):
         print(f"{identifier_type}:{identifier}>Found:{identity.get_id()}")
     except Identifier.DoesNotExist:
         has_match = False
-        for pattern_obj in idfier_type.patterns.all():
+        for pattern_obj in idfier_type.patterns.all().order_by("-priority", "auto_id"):
             pattern = re.compile(pattern_obj.pattern)
             match = pattern.match(identifier)
             if match:
@@ -46,6 +46,7 @@ def identify(request,identifier_type,identifier=None):
                 Identifier.objects.create(type=idfier_type,value=identifier,target=identity)
                 print(f"{identifier_type}:{identifier}>Created:{identity.get_id()}")
                 has_match = True
+                break
         if not has_match:
             return Response({"no_match":identifier},status=404)
 

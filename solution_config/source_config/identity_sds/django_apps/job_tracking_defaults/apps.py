@@ -11,7 +11,12 @@ class JobTrackingDefaultsConfig(AppConfig):
 
 
 def create_defaults(sender, **kwargs):
-    from identity_manager.models import IdentityType, IdentifierType, IdentifierPattern,IdentityEntry
+    from identity_manager.models import (
+        IdentityType,
+        IdentifierType,
+        IdentifierPattern,
+        IdentityEntry,
+    )
 
     location_idtype, location_idtype_created = IdentityType.objects.get_or_create(
         tag="loc", defaults={"title": "Location", "individual": True}
@@ -28,7 +33,9 @@ def create_defaults(sender, **kwargs):
     )
 
     if location_idtype_created:
-        print("Location ID Type created - adding defaults for New, Location 2, Location 3 and Complete")
+        print(
+            "Location ID Type created - adding defaults for New, Location 2, Location 3 and Complete"
+        )
         IdentityEntry.objects.create(auto_id=1, name="New", type=location_idtype)
         IdentityEntry.objects.create(auto_id=2, name="Location 2", type=location_idtype)
         IdentityEntry.objects.create(auto_id=3, name="Location 3", type=location_idtype)
@@ -42,5 +49,15 @@ def create_defaults(sender, **kwargs):
                 "pattern": "(?P<name>.*)",
                 "defaults": {"description": ""},
                 "label": "Unrecognised barcodes become individual products",
+            },
+        )
+        IdentifierPattern.objects.get_or_create(
+            identifier_type=barcode_identifier_type,
+            id_type=location_idtype,
+            defaults={
+                "pattern": "LOC:(?P<name>.*)",
+                "defaults": {"description": ""},
+                "priority": 10,
+                "label": "Location Barcodes",
             },
         )
